@@ -1,0 +1,21 @@
+Options -Indexes
+RewriteEngine On
+ErrorDocument 404 /404.php
+
+# Forzar HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Sitemap dinámico
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Landing SEO por ciudad (ajusta o añade las plazas que uses en Durango)
+RewriteRule ^restaurantes-durango/?$ restaurantes.php?ciudad=Durango [L,QSA]
+
+# Ocultar extensión .php en páginas principales
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# URL amigable para ficha de restaurante
+RewriteRule ^restaurante/([a-zA-Z0-9\-]+)/?$ detalle.php?slug=$1 [L,QSA]
